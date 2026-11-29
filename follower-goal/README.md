@@ -32,9 +32,11 @@ Quand l'objectif est atteint, une nuée de chauves-souris traverse le widget, pi
 | Fichier | Rôle |
 |---|---|
 | `index.html`, `widget.css`, `widget.js` | Le widget lui-même |
+| `bat.js` | Le dessin des chauves-souris (en vol, posées, suspendues), utilisé par l'objectif, les alertes et les écrans : **obligatoire** |
 | `control.html` | Panneau : générateur de lien + contrôle manuel (+1 / −1) |
 | `serveur-local.ps1`, `demarrer-serveur.bat` | Petit serveur local (juste pour le mode manuel ou le plan B) |
 | `alerts.html`, `alerts.css`, `alerts.js` | Les alertes de follows et de cadeaux (voir la section **Alertes** plus bas) |
+| `ecran.html`, `ecran.css`, `ecran.js` | Écrans « Le live commence bientôt », « Je reviens », « Fin du live » (section **Écrans** plus bas) |
 | `simuler-tikfinity.ps1`, `simuler-tikfinity.bat` | Faux TikFinity (follows + cadeaux) pour tester sans être en live |
 | `apercu*.png` | Captures du rendu |
 
@@ -216,3 +218,59 @@ Comme pour l'objectif : `+` remplace les espaces dans le lien.
 - **La vraie connexion :** ferme TikFinity, double-clique `simuler-tikfinity.bat`, pis mets `alerts.html?debug=1` dans LIVE Studio. Le simulateur envoie des faux follows, des combos de roses pis des gros cadeaux (ça fait aussi monter ton objectif : ajoute `&reset=1` une fois au lien de l'objectif après le test).
 
 **Le son :** si tu n'entends rien dans LIVE Studio, vérifie que la source Link n'est pas en sourdine (réglages audio de la source dans LIVE Studio). Si ça ne passe toujours pas, mets `sound=0` et garde les sons de TikFinity.
+
+---
+
+# 🌙 Écrans — début, pause, fin
+
+Des écrans plein format pour ne jamais montrer un écran noir : le début du live, les pauses (ou les chargements de FiveM) et la fin. Le centre, c'est une **arche gothique double en néon**, violette à gauche et rose à droite, avec la pleine lune posée sur sa pointe et des nuages mauves qui dérivent autour. Tout bouge : à l'ouverture, l'arche se dessine, puis le néon respire et grésille de temps en temps. Un éclat de lumière fait le tour de l'arche, la lune brille, des braises montent et des chauves-souris passent (deux restent posées sur l'arche). Dans l'arche, il y a le titre, un compte à rebours et ton objectif d'abonnés.
+
+| Je reviens (paysage) | Fin du live (paysage) | Début (portrait) |
+|---|---|---|
+| ![](apercu-ecran-pause.png) | ![](apercu-ecran-fin.png) | ![](apercu-ecran-debut-portrait.png) |
+
+Le format est **automatique** : la même page se met en portrait si la source est plus haute que large, sinon en paysage.
+
+## Les liens
+
+| Écran | Lien |
+|---|---|
+| Le live commence bientôt | `https://llaika-hub.github.io/follower-goal/ecran.html?type=debut` |
+| Je reviens | `https://llaika-hub.github.io/follower-goal/ecran.html?type=pause` |
+| Fin du live | `https://llaika-hub.github.io/follower-goal/ecran.html?type=fin` |
+
+## L'ajouter dans LIVE Studio
+
+Tu as deux façons de faire :
+
+**Une scène par écran (le plus propre)** : crée une scène « Je reviens » (et « Début », « Fin »), ajoute-y **Add source > Link** avec le lien, en **1080 × 1920** pour le portrait et **1920 × 1080** pour le paysage, en plein écran. Pendant le live, tu changes de scène.
+
+**Une source par-dessus ta scène de jeu** : ajoute la source Link **en haut de la liste**, en plein écran, pis cache-la avec l'œil. Quand tu pars, tu la montres; quand tu reviens, tu la caches.
+
+Garde tes alertes **au-dessus** de l'écran dans la liste, comme ça les follows et les cadeaux s'affichent même pendant une pause.
+
+## Réglages par l'URL
+
+Exemple : `ecran.html?type=pause&minutes=10&info=Suis-moi+@lliaikaill|Merci+pour+les+roses!`
+
+Sans `info=`, aucun message ne s'affiche en bas.
+
+| Paramètre | Ce que ça fait | Par défaut |
+|---|---|---|
+| `type` | `debut`, `pause` ou `fin` | pause |
+| `title` | Le grand titre | selon le type |
+| `subtitle` | La phrase en dessous | selon le type |
+| `minutes` | Compte à rebours en minutes (`0` = pas de compte à rebours) | 5 (début, pause), 0 (fin) |
+| `heure` | Compte à rebours jusqu'à une heure précise, ex. `heure=21:30` | — |
+| `done` | Le texte quand le compte à rebours arrive à zéro | « Ça commence! » / « J'arrive! » |
+| `info` | Messages qui défilent en bas, séparés par `\|` | — |
+| `goal=0` | Cacher l'objectif d'abonnés | affiché |
+| `bats` | Combien de chauves-souris (0 à 12) | 6 |
+| `format` | Forcer `portrait` ou `paysage` | automatique |
+| `transparent=1` | Pas de ciel ni de nuages (juste l'arche, la lune et le texte, par-dessus ton jeu) | ciel de nuit |
+
+**Le compte à rebours** repart à zéro chaque fois que l'écran réapparaît (si LIVE Studio met la source en pause quand elle est cachée), ou quand tu recharges la source. Avec `heure=21:30`, il vise toujours la même heure, peu importe quand tu l'affiches : c'est idéal pour l'écran de début.
+
+**L'objectif d'abonnés** est lu directement dans ton widget d'objectif (même site, même navigateur). Sur l'écran de fin, il affiche aussi « +13 nouvelles chauves-souris ce soir ». Si LIVE Studio ne partage pas la mémoire entre ses sources Link, l'objectif ne s'affiche juste pas, et le reste de l'écran fonctionne pareil.
+
+**Pour essayer dans ton navigateur :** ouvre `ecran.html?type=pause&minutes=0.2`. Le compte à rebours dure 12 secondes, puis tu vois « J'arrive! ».

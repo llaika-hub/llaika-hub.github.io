@@ -99,27 +99,9 @@
   }
 
   /* ================= Chauves-souris ================= */
-  const BAT_SVG =
-    '<svg viewBox="0 0 120 70" width="100%" height="100%">' +
-      '<g fill="url(#gBat)" stroke="#a46ae0" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round">' +
-        '<path class="wing wl" d="M53,34 C44,24 26,20 6,26 C10,30 12,34 12,39 C18,35 24,36 27,41 C32,37 38,38 41,44 C45,40 50,42 54,46 Z"/>' +
-        '<path class="wing wr" d="M67,34 C76,24 94,20 114,26 C110,30 108,34 108,39 C102,35 96,36 93,41 C88,37 82,38 79,44 C75,40 70,42 66,46 Z"/>' +
-        '<path d="M53,23 L51,11 L58,19 Z M67,23 L69,11 L62,19 Z"/>' +
-        '<ellipse cx="60" cy="42" rx="9" ry="13"/>' +
-        '<circle cx="60" cy="27" r="8"/>' +
-      "</g>" +
-      '<path d="M56,54 L54,59 M64,54 L66,59" stroke="#7a35bd" stroke-width="2" stroke-linecap="round"/>' +
-      '<circle cx="57" cy="26.5" r="1.5" fill="#e0559f"/><circle cx="63" cy="26.5" r="1.5" fill="#e0559f"/>' +
-    "</svg>";
+  const BAT_SVG = HIPBat.FLY;      // dessin dans bat.js
 
-  function makeBat(cls, w) {
-    const b = document.createElement("div");
-    b.className = "bat " + cls;
-    b.style.width = w + "px";
-    b.style.height = (w * 70 / 120) + "px";
-    b.innerHTML = BAT_SVG;
-    return b;
-  }
+  const makeBat = HIPBat.make;
 
   function swarm(n = 18) {
     for (let i = 0; i < n; i++) {

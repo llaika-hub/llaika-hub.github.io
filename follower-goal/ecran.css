@@ -1,0 +1,138 @@
+/* Écrans gothiques : arche néon, lune et nuages animés */
+:root {
+  --violet: #a046ff;
+  --rose: #ff8fd6;
+  --text: #f6e8ff;
+}
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body { background: #07030b; }
+body.transparent { background: transparent; }
+
+#stage {
+  position: absolute; left: 0; top: 0;
+  transform-origin: 0 0; overflow: hidden;
+  font-family: "Cinzel", "Cormorant SC", "Times New Roman", serif;
+  color: var(--text); user-select: none;
+}
+#stage.land { width: 1920px; height: 1080px; }
+#stage.port { width: 1080px; height: 1920px; }
+
+/* ---------- Ciel et nuages ---------- */
+#sky { position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 45% at 50% 8%, #2a1236 0%, #130818 55%, #07030b 100%); }
+.cloudwrap { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+.cloudwrap svg { display: block; }
+#cloudsBack  { animation: driftA 90s ease-in-out infinite alternate; }
+#cloudsFront { animation: driftB 60s ease-in-out infinite alternate; opacity: .9; }
+@keyframes driftA { from { transform: translateX(0); } to { transform: translateX(var(--dx)); } }
+@keyframes driftB { from { transform: translateX(var(--dx)); } to { transform: translateX(0); } }
+body.transparent #sky, body.transparent .cloudwrap, body.transparent #moonGlow { display: none; }
+
+/* ---------- Lune ---------- */
+#moon { position: absolute; overflow: visible; }
+#moonHalo, #moonGlow { position: absolute; border-radius: 50%; pointer-events: none; }
+#moonHalo {
+  background: radial-gradient(circle, rgba(255, 240, 255, .55) 0%, rgba(214, 150, 235, .25) 35%, rgba(160, 70, 255, 0) 70%);
+  animation: halo 7s ease-in-out infinite;
+}
+#moonGlow {   /* lumière de lune sur les nuages devant */
+  background: radial-gradient(circle, rgba(255, 220, 250, .18) 0%, rgba(200, 120, 230, .08) 40%, transparent 70%);
+  mix-blend-mode: screen;
+}
+@keyframes halo { 50% { transform: scale(1.12); opacity: .8; } }
+
+/* ---------- Arche néon ---------- */
+#arch { position: absolute; left: 0; top: 0; overflow: visible; }
+#arch .glow  { animation: breathe 4.5s ease-in-out infinite; }
+#arch .inner .glow { animation-delay: -2.2s; }
+@keyframes breathe { 0%, 100% { opacity: .55; } 50% { opacity: .95; } }
+#arch .flick { animation: flick .7s steps(1) 1; }
+@keyframes flick {
+  0% { opacity: 1; } 12% { opacity: .25; } 22% { opacity: 1; } 34% { opacity: .45; }
+  46% { opacity: 1; } 70% { opacity: .7; } 80% { opacity: 1; }
+}
+
+/* ---------- Contenu ---------- */
+#content {
+  position: absolute;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+}
+#title {
+  max-width: 100%;
+  font-weight: 700; line-height: 1.08; letter-spacing: .05em; color: #fbefff;
+  text-shadow: 0 0 2px #fff, 0 0 10px rgba(255, 143, 214, .9), 0 0 26px rgba(200, 90, 255, .75), 0 0 60px rgba(160, 70, 255, .55);
+}
+.land #subtitle { font-size: 34px; }
+#subtitle { color: #e7cdf7; font-weight: 500; letter-spacing: .04em; margin-top: 22px; font-size: 38px;
+  text-shadow: 0 0 10px rgba(160, 70, 255, .7); }
+#countdown {
+  font-weight: 700; letter-spacing: .08em; color: #ffe3f4; margin-top: 34px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 3px #fff, 0 0 16px var(--rose), 0 0 40px rgba(255, 143, 214, .8), 0 0 80px var(--violet);
+}
+.land #countdown { font-size: 116px; }
+.port #countdown { font-size: 128px; }
+#countdown.done { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.06); } }
+
+#stat { margin-top: 26px; font-size: 40px; font-weight: 700; color: #ffd6ef;
+  text-shadow: 0 0 12px rgba(255, 143, 214, .7); }
+
+#goalbox { margin-top: 36px; width: 100%; max-width: 720px; }
+#gtitle { font-size: 32px; font-weight: 700; letter-spacing: .05em; margin-bottom: 14px; white-space: nowrap; overflow: hidden;
+  text-shadow: 0 0 2px #fff, 0 0 12px rgba(255, 143, 214, .7); }
+#gbar { position: relative; height: 22px; border-radius: 11px; background: rgba(40, 14, 58, .85); overflow: hidden;
+  box-shadow: 0 0 0 1.5px rgba(200, 120, 255, .55), 0 0 16px rgba(160, 70, 255, .45); }
+#gfill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 11px; overflow: hidden;
+  background: linear-gradient(90deg, var(--violet), #d36cf0, var(--rose));
+  box-shadow: 0 0 14px rgba(255, 143, 214, .8); transition: width 1s cubic-bezier(.22, 1, .36, 1); }
+#gshine { position: absolute; top: 0; bottom: 0; left: -40%; width: 40%;
+  background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.5) 50%, rgba(255,255,255,0));
+  animation: shimmer 3.4s ease-in-out infinite; }
+@keyframes shimmer { 0% { transform: translateX(0); } 60%, 100% { transform: translateX(360%); } }
+#gnums { display: flex; justify-content: space-between; margin-top: 10px; font-size: 30px; font-weight: 700; padding: 0 6px;
+  text-shadow: 0 0 10px rgba(255, 143, 214, .6); }
+#gpct { color: #ffd6ef; }
+
+#info { margin-top: 36px; font-size: 30px; font-weight: 500; color: #dcc2f0; letter-spacing: .06em;
+  text-shadow: 0 0 10px rgba(160, 70, 255, .7); transition: opacity .6s ease; }
+#info.fade { opacity: 0; }
+
+/* ---------- Braises ---------- */
+#embers { position: absolute; inset: 0; pointer-events: none; }
+.ember { position: absolute; bottom: -20px; border-radius: 50%;
+  background: radial-gradient(circle, #ffe0f3 0%, var(--rose) 45%, transparent 70%);
+  animation: rise linear infinite; }
+@keyframes rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: .8; }
+  100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+}
+
+/* ---------- Chauves-souris ---------- */
+#flyers, #perch { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.bat { position: absolute; overflow: visible; }
+.bat svg { overflow: visible; }
+.bat .wing { transform-box: view-box; }
+.bat .wl { transform-origin: 53px 35px; }
+.bat .wr { transform-origin: 67px 35px; }
+.bat.perched .wl { transform: rotate(-28deg) scaleX(.5); }
+.bat.perched .wr { transform: rotate(28deg) scaleX(.5); }
+.bat.perched.flap .wl { animation: flapL 1.5s ease-in-out; }
+.bat.perched.flap .wr { animation: flapR 1.5s ease-in-out; }
+@keyframes flapL {
+  0% { transform: rotate(-28deg) scaleX(.5); } 20% { transform: rotate(22deg) scaleX(1); }
+  38% { transform: rotate(-14deg) scaleX(.95); } 56% { transform: rotate(20deg) scaleX(1); }
+  76% { transform: rotate(-8deg) scaleX(.85); } 100% { transform: rotate(-28deg) scaleX(.5); }
+}
+@keyframes flapR {
+  0% { transform: rotate(28deg) scaleX(.5); } 20% { transform: rotate(-22deg) scaleX(1); }
+  38% { transform: rotate(14deg) scaleX(.95); } 56% { transform: rotate(-20deg) scaleX(1); }
+  76% { transform: rotate(8deg) scaleX(.85); } 100% { transform: rotate(28deg) scaleX(.5); }
+}
+.bat.fly .wl { animation: flyL .2s ease-in-out infinite alternate; }
+.bat.fly .wr { animation: flyR .2s ease-in-out infinite alternate; }
+@keyframes flyL { from { transform: rotate(34deg) scaleY(.8); } to { transform: rotate(-30deg) scaleY(1); } }
+@keyframes flyR { from { transform: rotate(-34deg) scaleY(.8); } to { transform: rotate(30deg) scaleY(1); } }
+#flyers .bat { left: 0; top: 0; will-change: transform; }
