@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Écran portrait (1080 × 1920) — début / pause / fin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ecran.css">
+</head>
+<body>
+<!-- dégradé partagé des chauves-souris -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gBat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a35bd"/>
+      <stop offset="1" stop-color="#2a0f45"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div id="stage">
+  <div id="sky"></div>
+  <div class="cloudwrap" id="cloudsBack"></div>
+  <div id="moonHalo"></div>
+  <svg id="moon"></svg>
+  <div class="cloudwrap" id="cloudsFront"></div>
+  <div id="moonGlow"></div>
+  <div id="embers"></div>
+  <div id="flyers"></div>
+  <svg id="arch"></svg>
+  <div id="perch"></div>
+
+  <div id="content">
+    <div id="title"></div>
+    <div id="subtitle"></div>
+    <div id="countdown" hidden></div>
+    <div id="stat" hidden></div>
+    <div id="goalbox" hidden>
+      <div id="gtitle"></div>
+      <div id="gbar"><div id="gfill"><div id="gshine"></div></div></div>
+      <div id="gnums"><span id="gcount"></span><span id="gpct"></span></div>
+    </div>
+    <div id="info" hidden></div>
+  </div>
+</div>
+
+<script>window.ECRAN_FORMAT = "portrait";</script>
+<script src="bat.js"></script>
+<script src="ecran.js"></script>
+</body>
+</html>

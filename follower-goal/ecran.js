@@ -23,7 +23,8 @@
     info: P.getAll("info").flatMap((s) => s.split("|")).map((s) => s.trim()).filter(Boolean),
     goal: P.get("goal") !== "0",
     bats: Math.max(0, Math.min(12, num("bats", 6))),
-    format: (P.get("format") || "").toLowerCase(),
+    // ecran-portrait.html / ecran-paysage.html fixent le format; ecran.html le devine selon la taille de la source
+    format: (P.get("format") || window.ECRAN_FORMAT || "").toLowerCase(),
     transparent: P.get("transparent") === "1",
   };
 
@@ -38,11 +39,22 @@
     PORT = CFG.format === "portrait" ? true
       : (CFG.format === "paysage" || CFG.format === "landscape") ? false
       : innerHeight > innerWidth;
-    W = PORT ? 1080 : 1920; H = PORT ? 1920 : 1080;
+    // Format de base (l'arche et le texte sont pensés pour lui)...
+    const BW = PORT ? 1080 : 1920, BH = PORT ? 1920 : 1080;
+    // ...puis on allonge la scène dans un sens pour qu'elle remplisse TOUT l'écran, peu importe ses proportions.
+    S = Math.min(innerWidth / BW, innerHeight / BH) || 1;
+    W = Math.max(BW, Math.round(innerWidth / S));
+    H = Math.max(BH, Math.round(innerHeight / S));
+    const ox = (W - BW) / 2, oy = (H - BH) / 2;   // l'arche reste centrée
     stage.className = PORT ? "port" : "land";
+    stage.style.width = W + "px";
+    stage.style.height = H + "px";
     G = PORT
       ? { x0: 150, x1: 930, rK: .95, apex: 340, yb: 1650, d: 34, moonR: 92, content: { x: 215, y: 590, w: 650, h: 990 } }
       : { x0: 360, x1: 1560, rK: .7, apex: 150, yb: 1046, d: 32, moonR: 72, content: { x: 590, y: 370, w: 740, h: 640 } };
+    G.x0 += ox; G.x1 += ox; G.apex += oy; G.yb += oy;
+    G.content.x += ox; G.content.y += oy;
+    G.oy = oy;
     const w = G.x1 - G.x0;
     G.cx = (G.x0 + G.x1) / 2;
     G.r = w * G.rK;
@@ -50,9 +62,9 @@
     G.h = Math.sqrt(G.r * G.r - G.off * G.off);
     G.ys = G.apex + G.h;
   }
+  let S = 1;
   function fit() {
-    const s = Math.min(innerWidth / W, innerHeight / H) || 1;
-    stage.style.transform = `translate(${(innerWidth - W * s) / 2}px, ${(innerHeight - H * s) / 2}px) scale(${s})`;
+    stage.style.transform = `scale(${S})`;
   }
 
   /* ================= Nuages (bruit fractal généré une fois, puis déplacé) ================= */
@@ -191,7 +203,7 @@
     if (CFG.bats <= 0) return;
     const n = 1 + Math.floor(Math.random() * Math.min(4, CFG.bats));
     const ltr = Math.random() < .5;
-    const band = PORT ? [60, 700] : [30, 420];
+    const band = PORT ? [60, 700 + G.oy * 2] : [30, 420 + G.oy * 2];
     for (let i = 0; i < n; i++) {
       const w = 46 + Math.random() * 56;
       const b = makeBat("fly", w);
@@ -362,14 +374,14 @@
     drawGoal();
     fitContent();
   }
-  let wasPort = null;
+  // la source change de taille : on refait le décor aux nouvelles proportions
+  let resizeT;
   addEventListener("resize", () => {
-    const nowPort = CFG.format ? PORT : innerHeight > innerWidth;
-    if (nowPort !== wasPort) { build(); wasPort = PORT; } else fit();
+    clearTimeout(resizeT);
+    resizeT = setTimeout(build, 250);
   });
 
   build();
-  wasPort = PORT;
   startCountdown();
   tick();
   setInterval(tick, 250);

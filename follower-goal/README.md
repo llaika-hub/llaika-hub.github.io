@@ -229,15 +229,19 @@ Des écrans plein format pour ne jamais montrer un écran noir : le début du li
 |---|---|---|
 | ![](apercu-ecran-pause.png) | ![](apercu-ecran-fin.png) | ![](apercu-ecran-debut-portrait.png) |
 
-Le format est **automatique** : la même page se met en portrait si la source est plus haute que large, sinon en paysage.
+Il y a **une page pour le portrait** et **une page pour le paysage**. Chacune garde toujours son format, et le décor remplit toute la source, peu importe sa taille.
 
 ## Les liens
 
-| Écran | Lien |
-|---|---|
-| Le live commence bientôt | `https://llaika-hub.github.io/follower-goal/ecran.html?type=debut` |
-| Je reviens | `https://llaika-hub.github.io/follower-goal/ecran.html?type=pause` |
-| Fin du live | `https://llaika-hub.github.io/follower-goal/ecran.html?type=fin` |
+(`…` = `https://llaika-hub.github.io/follower-goal`)
+
+| Écran | Portrait (1080 × 1920) | Paysage (1920 × 1080) |
+|---|---|---|
+| Le live commence bientôt | `…/ecran-portrait.html?type=debut` | `…/ecran-paysage.html?type=debut` |
+| Je reviens | `…/ecran-portrait.html?type=pause` | `…/ecran-paysage.html?type=pause` |
+| Fin du live | `…/ecran-portrait.html?type=fin` | `…/ecran-paysage.html?type=fin` |
+
+Mets les liens **portrait** dans la liste **Portrait** de LIVE Studio, pis les liens **paysage** dans la liste **Landscape**. (L'ancienne page `ecran.html` marche encore : elle devine le format selon la taille de la source.)
 
 ## L'ajouter dans LIVE Studio
 
