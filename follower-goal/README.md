@@ -34,7 +34,9 @@ Quand l'objectif est atteint, une nuée de chauves-souris traverse le widget, pi
 | `index.html`, `widget.css`, `widget.js` | Le widget lui-même |
 | `control.html` | Panneau : générateur de lien + contrôle manuel (+1 / −1) |
 | `serveur-local.ps1`, `demarrer-serveur.bat` | Petit serveur local (juste pour le mode manuel ou le plan B) |
-| `apercu.png`, `apercu-objectif-atteint.png` | Captures du rendu |
+| `alerts.html`, `alerts.css`, `alerts.js` | Les alertes de follows et de cadeaux (voir la section **Alertes** plus bas) |
+| `simuler-tikfinity.ps1`, `simuler-tikfinity.bat` | Faux TikFinity (follows + cadeaux) pour tester sans être en live |
+| `apercu*.png` | Captures du rendu |
 
 ---
 
@@ -102,7 +104,15 @@ https://llaika-hub.github.io/follower-goal/?title=155+complices+pour+Ivy&start=1
    `https://llaika-hub.github.io/follower-goal/?title={goal}+complices+pour+Ivy&start=150&goal=155&step=10&test=fast&bg=1`
    → en quelques secondes tu vois les +1, la nuée de chauves-souris, pis l'objectif qui monte à 165.
 2. **Dans LIVE Studio :** ajoute le même lien sans `&bg=1`. Un badge « MODE TEST » s'affiche en bas à droite pour que tu n'oublies pas de l'enlever avant le vrai live.
-3. **Avec TikFinity :** ouvre TikFinity, connecte-le à ton live, pis ajoute `&debug=1` au lien. Le badge doit afficher **« TikFinity: connecté ✓ »**. Enlève `&debug=1` après.
+3. **La connexion TikFinity, sans être en live (simulateur) :** TikFinity a besoin d'un live pour se connecter, alors le dossier contient un **faux TikFinity** qui imite son WebSocket.
+   1. Ferme TikFinity (le simulateur prend le même port).
+   2. Double-clique **`simuler-tikfinity.bat`**. Laisse la fenêtre ouverte.
+   3. Dans LIVE Studio, mets le lien du widget avec `&debug=1` à la fin (sans `test=`).
+   4. Le badge doit afficher **« TikFinity: connecté ✓ »**, pis un faux abonné « (simulé) » arrive toutes les 3 à 6 secondes.
+   5. Ferme la fenêtre du simulateur, enlève `&debug=1`, pis ajoute `&reset=1` une fois pour effacer les faux abonnés (enlève-le ensuite).
+
+   Si ça marche avec le simulateur, ça va marcher avec le vrai TikFinity : c'est exactement le même chemin (LIVE Studio → widget → `localhost:21213`).
+4. **Pendant ton premier vrai live :** ajoute `&debug=1` quelques minutes pour confirmer « TikFinity: connecté ✓ », pis enlève-le.
 
 ---
 
@@ -141,3 +151,68 @@ Certaines versions récentes de Chromium bloquent les pages web publiques (comme
 **Le titre est trop long.** Il rapetisse tout seul pour rentrer dans le cadre, mais un titre court reste plus lisible.
 
 **Le port 21213 ou 21300 est déjà pris.** `tfport=` change le port de TikFinity (si tu l'as changé dans TikFinity) et `ctrlport=` celui du serveur local (lance alors `serveur-local.ps1 -Port <numéro>`).
+
+---
+
+# 🦇 Alertes — follows et cadeaux
+
+Une deuxième source, **invisible tant qu'il ne se passe rien**. Quand quelqu'un te suit ou t'envoie un cadeau, deux chauves-souris arrivent, le cadre gothique se déplie avec le pseudo (et l'avatar ou l'image du cadeau), un petit son de cloche joue, pis tout repart. Les alertes passent une à la fois (file d'attente) et accélèrent s'il y en a plusieurs qui attendent.
+
+| Follow | Cadeau | Cadeau légendaire (+ nuée de chauves-souris) |
+|---|---|---|
+| ![](apercu-alerte-follow.png) | ![](apercu-alerte-gift.png) | ![](apercu-alerte-big.png) |
+
+Dans le vrai live, le losange rose est remplacé par **l'image du cadeau** TikTok, pis la chauve-souris du follow par **l'avatar** de la personne.
+
+## L'ajouter dans LIVE Studio
+
+1. **Add source > Link**, avec ce lien :
+   ```
+   https://llaika-hub.github.io/follower-goal/alerts.html
+   ```
+2. Taille : **Width 1080**, **Height 400**.
+3. Pour la placer, ajoute `?demo=follow` au lien : une alerte reste affichée en permanence. Place-la, pis **enlève `?demo=follow`** (sinon elle reste là pendant ton live!).
+4. Mets cette source **en haut de la liste** pour qu'elle passe par-dessus le jeu et la caméra.
+5. Si tu gardes aussi la source **Alert** de TikTok, masque-la ou enlève les follows/cadeaux de ses réglages, sinon tu vas avoir les alertes en double.
+
+TikFinity doit être ouvert et connecté, comme pour l'objectif.
+
+## Réglages par l'URL
+
+Exemple : `alerts.html?mincoins=5&bigcoins=200&duration=7&volume=50`
+
+| Paramètre | Ce que ça fait | Par défaut |
+|---|---|---|
+| `follow=0` | Pas d'alertes de follow | activées |
+| `gifts=0` | Pas d'alertes de cadeaux | activées |
+| `mincoins` | Valeur minimale (en coins, combo compris) pour afficher un cadeau | 1 |
+| `bigcoins` | À partir de combien de coins c'est un « cadeau légendaire » (nuée + son spécial) | 100 |
+| `duration` | Durée d'une alerte, en secondes | 6 |
+| `sound=0` | Pas de son | son activé |
+| `volume` | Volume de 0 à 100 | 70 |
+| `followsound`, `giftsound`, `bigsound` | Lien vers ton propre son (.mp3) à la place de la cloche | cloche générée |
+| `followtitle` | Le titre d'un follow | Nouvelle chauve-souris! |
+| `followtext` | La ligne sous le pseudo | vient de rejoindre l'armée |
+| `gifttitle` | Le titre d'un cadeau | Merci pour le cadeau! |
+| `bigtitle` | Le titre d'un cadeau légendaire | ✦ Cadeau légendaire! ✦ |
+| `avatars=0` | Ne pas afficher la photo de profil (chauve-souris à la place) | affichée |
+| `demo` | `follow`, `gift` ou `big` : alerte fixe pour placer la source | — |
+| `test` | `1` ou `fast` : faux follows et cadeaux en boucle | — |
+| `debug=1` | Affiche « TikFinity: connecté ✓ » en bas à droite | — |
+
+Comme pour l'objectif : `+` remplace les espaces dans le lien.
+
+**Ton propre son :** mets le fichier `.mp3` dans le dossier `follower-goal` sur GitHub, pis ajoute par exemple `&followsound=mon-son.mp3`.
+
+## Comment les cadeaux sont comptés
+
+- **Combos** (ex. 30 roses d'affilée) : **une seule alerte** à la fin du combo, « Rose ×30 · 30 coins ».
+- Les coins affichés = prix du cadeau × quantité.
+- Chaque personne a **une seule alerte de follow** par live, même si elle se désabonne pis se réabonne.
+
+## Tester sans être en live
+
+- **Juste le look :** `alerts.html?test=fast&bg=1` dans ton navigateur.
+- **La vraie connexion :** ferme TikFinity, double-clique `simuler-tikfinity.bat`, pis mets `alerts.html?debug=1` dans LIVE Studio. Le simulateur envoie des faux follows, des combos de roses pis des gros cadeaux (ça fait aussi monter ton objectif : ajoute `&reset=1` une fois au lien de l'objectif après le test).
+
+**Le son :** si tu n'entends rien dans LIVE Studio, vérifie que la source Link n'est pas en sourdine (réglages audio de la source dans LIVE Studio). Si ça ne passe toujours pas, mets `sound=0` et garde les sons de TikFinity.

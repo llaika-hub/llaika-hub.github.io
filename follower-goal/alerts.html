@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alertes — follows et cadeaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="alerts.css">
+</head>
+<body>
+<!-- Définitions SVG partagées (dégradés, lueurs, coins ornés) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gBorder" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b1a5e"/>
+      <stop offset=".25" stop-color="#8505db"/>
+      <stop offset=".5" stop-color="#e0559f"/>
+      <stop offset=".75" stop-color="#8505db"/>
+      <stop offset="1" stop-color="#3b1a5e"/>
+    </linearGradient>
+    <linearGradient id="gBat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a35bd"/>
+      <stop offset="1" stop-color="#2a0f45"/>
+    </linearGradient>
+    <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0559f"/>
+      <stop offset=".5" stop-color="#8505db"/>
+      <stop offset="1" stop-color="#e0559f"/>
+    </linearGradient>
+    <filter id="glow" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowSoft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <g id="corner" fill="none" stroke="#a24fe6" stroke-width="2.6" stroke-linecap="round">
+      <path d="M18,-9 C44,-9 58,2 58,17 C58,29 48,34 41,29 C35,25 38,16 44,18"/>
+      <path d="M-9,18 C-9,44 2,58 17,58 C29,58 34,48 29,41 C25,35 16,38 18,44"/>
+      <path d="M12,12 C22,12 30,20 30,30" stroke="#e0559f" stroke-opacity=".7"/>
+      <path d="M-3,-3 L-14,-14"/>
+      <path d="M-17,-25 L-9,-17 L-17,-9 L-25,-17 Z" fill="#e0559f" stroke="none"/>
+      <circle cx="64" cy="-9" r="2.8" fill="#e0559f" stroke="none"/>
+      <circle cx="-9" cy="64" r="2.8" fill="#e0559f" stroke="none"/>
+    </g>
+  </defs>
+</svg>
+
+<div id="stage">
+  <div id="alerts"></div>
+  <div id="swarm"></div>
+  <div id="badge" hidden></div>
+</div>
+
+<script src="alerts.js"></script>
+</body>
+</html>
