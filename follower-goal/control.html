@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panneau — Objectif d'abonnés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0d0614; --card:#1a0c28; --line:#3b1a5e; --violet:#8505db; --rose:#e0559f; --text:#e8d8f5; --muted:#a88fc2; }
+  * { box-sizing: border-box; }
+  body { margin:0; background: radial-gradient(ellipse at 50% -10%, #2c1542, var(--bg) 60%) fixed; color:var(--text);
+         font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 1000px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1, h2 { font-family: Cinzel, serif; letter-spacing:.05em; margin:0 0 6px; }
+  h1 { font-size: 28px; text-shadow: 0 0 12px rgba(224,85,159,.5); }
+  h2 { font-size: 19px; color:#f3c6de; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  section { background: var(--card); border:1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 22px;
+            box-shadow: 0 0 24px rgba(133,5,219,.12); }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 12px 16px; margin-top: 12px; }
+  label { display:flex; flex-direction:column; gap:4px; font-size:13px; color: var(--muted); }
+  input, select { background:#12081c; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:15px; }
+  input:focus, select:focus { outline: 2px solid var(--violet); }
+  .wide { grid-column: 1 / -1; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  button { background: linear-gradient(180deg,#9a2bf0,#6a03ad); color:#fff; border:0; border-radius:10px; padding:10px 16px;
+           font: 600 15px system-ui, sans-serif; cursor:pointer; box-shadow: 0 0 12px rgba(133,5,219,.35); }
+  button:hover { filter: brightness(1.15); }
+  button.alt { background: #2a1440; box-shadow:none; border:1px solid var(--line); }
+  button.rose { background: linear-gradient(180deg,#ef7ab5,#c2397f); }
+  button.big { font-size: 26px; min-width: 84px; padding: 12px 18px; font-family: Cinzel, serif; }
+  .url { width:100%; font-family: Consolas, monospace; font-size: 13px; }
+  .preview { margin-top: 14px; border-radius: 10px; overflow:hidden; border:1px dashed var(--line);
+             aspect-ratio: 1080 / 400; background: repeating-conic-gradient(#1c1026 0 25%, #140b1d 0 50%) 0 0 / 24px 24px; }
+  .preview iframe { width:100%; height:100%; border:0; display:block; }
+  .status { display:inline-flex; align-items:center; gap:8px; font-size:14px; color:var(--muted); }
+  .dot { width:10px; height:10px; border-radius:50%; background:#6b5a7a; }
+  .dot.ok { background:#5be38a; box-shadow:0 0 8px #5be38a; }
+  .dot.warn { background:#f2b84b; }
+  .count { font-family: Cinzel, serif; font-size: 44px; text-align:center; margin: 8px 0 14px; text-shadow: 0 0 12px rgba(224,85,159,.5); }
+  .count small { font-size: 18px; color: var(--muted); display:block; }
+  .hint { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background:#2a1440; border:1px solid var(--rose);
+           padding: 8px 16px; border-radius: 8px; opacity:0; transition: opacity .3s; pointer-events:none; }
+  .toast.show { opacity:1; }
+  code { background:#12081c; padding:1px 6px; border-radius:5px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>✦ Objectif d'abonnés — panneau ✦</h1>
+  <p class="sub">Génère le lien du widget pour TikTok LIVE Studio, pis contrôle le compteur à la main si besoin.</p>
+
+  <!-- ============ Générateur de lien ============ -->
+  <section>
+    <h2>1. Générateur de lien</h2>
+    <div class="grid">
+      <label class="wide"><span>Titre — écris <code>{goal}</code> pour afficher l'objectif actuel (il suit les paliers)</span>
+        <input id="f-title" value="{goal} complices pour Ivy"></label>
+      <label>Nombre de départ <input id="f-start" type="number" min="0" value="145"></label>
+      <label>Objectif <input id="f-goal" type="number" min="1" value="155"></label>
+      <label>Palier (+ quand atteint) <input id="f-step" type="number" min="0" value="10"></label>
+      <label>Source des abonnés
+        <select id="f-source">
+          <option value="tikfinity">TikFinity (automatique)</option>
+          <option value="tikfinity,manual">TikFinity + panneau manuel</option>
+          <option value="manual">Panneau manuel seulement</option>
+        </select></label>
+      <label>Où est hébergé le widget
+        <select id="f-host">
+          <option value="https://llaika-hub.github.io/follower-goal/">GitHub Pages (llaika-hub.github.io)</option>
+          <option value="http://localhost:21300/index.html">Local (serveur sur ton PC)</option>
+        </select></label>
+      <label>Mode test
+        <select id="f-test">
+          <option value="">Non (pour le vrai live)</option>
+          <option value="1">Oui — abonnés simulés</option>
+          <option value="fast">Oui — rapide</option>
+        </select></label>
+      <label>Nombre de chauves-souris posées
+        <select id="f-bats"><option>3</option><option>2</option><option>1</option><option>0</option></select></label>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <input id="out" class="url" readonly>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button id="copy">Copier le lien</button>
+      <button class="alt" id="open">Ouvrir dans un onglet</button>
+    </div>
+    <div class="preview"><iframe id="pv" title="Aperçu du widget"></iframe></div>
+    <p class="hint">L'aperçu roule en mode test pour que tu voies l'animation. Le lien copié, lui, respecte ton choix « Mode test ».</p>
+  </section>
+
+  <!-- ============ Contrôle manuel ============ -->
+  <section>
+    <h2>2. Contrôle manuel</h2>
+    <div class="row">
+      <span class="status"><span class="dot" id="d-srv"></span><span id="t-srv">Serveur local : vérification…</span></span>
+      <span class="status"><span class="dot" id="d-wid"></span><span id="t-wid">Widget : —</span></span>
+    </div>
+    <div class="count" id="count">— / —<small id="count-title">&nbsp;</small></div>
+    <div class="row" style="justify-content:center">
+      <button class="big alt" data-add="-1">−1</button>
+      <button class="big" data-add="1">+1</button>
+      <button class="big" data-add="5">+5</button>
+      <button class="big" data-add="10">+10</button>
+    </div>
+    <div class="grid" style="margin-top:18px">
+      <label>Fixer le nombre d'abonnés
+        <div class="row"><input id="set-count" type="number" min="0" style="flex:1"><button id="b-set">OK</button></div></label>
+      <label>Changer l'objectif
+        <div class="row"><input id="set-goal" type="number" min="1" style="flex:1"><button id="b-goal">OK</button></div></label>
+      <label>&nbsp;
+        <div class="row"><button class="rose" id="b-party">Fêter maintenant 🦇</button><button class="alt" id="b-reset">Réinitialiser</button></div></label>
+    </div>
+    <p class="hint">Raccourcis clavier quand cette page est active : <code>+</code> ajoute 1, <code>-</code> enlève 1.<br>
+      Le contrôle manuel marche seulement si <code>demarrer-serveur.bat</code> roule sur ton PC, et si le lien du widget contient
+      <code>source=manual</code> (ou <code>tikfinity,manual</code>).</p>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const toast = (msg) => { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1800); };
+
+  /* ---------- Générateur ---------- */
+  const fields = ["title", "start", "goal", "step", "source", "host", "test", "bats"];
+  // si la page est servie en local, on propose le local par défaut
+  if (location.port === "21300") $("f-host").value = "http://localhost:21300/index.html";
+  // se rappeler des derniers choix
+  try { const saved = JSON.parse(localStorage.getItem("hipFGPanel") || "{}"); fields.forEach((f) => { if (saved[f] != null) $("f-" + f).value = saved[f]; }); } catch (_) {}
+
+  function build(forPreview) {
+    const v = Object.fromEntries(fields.map((f) => [f, $("f-" + f).value.trim()]));
+    const q = new URLSearchParams();
+    q.set("title", v.title);
+    q.set("start", v.start || "0");
+    q.set("goal", v.goal || "100");
+    q.set("step", v.step || "0");
+    if (v.source !== "tikfinity") q.set("source", v.source);
+    if (v.bats !== "3") q.set("bats", v.bats);
+    if (forPreview) q.set("test", v.test || "1");
+    else if (v.test) q.set("test", v.test);
+    let base = v.host;
+    if (forPreview && location.protocol.startsWith("http")) base = new URL("index.html", location.href).href;
+    if (forPreview && location.protocol === "file:") base = "index.html";
+    return base + "?" + q.toString().replace(/%2C/g, ",");
+  }
+
+  let pvTimer;
+  function update() {
+    $("out").value = build(false);
+    try { localStorage.setItem("hipFGPanel", JSON.stringify(Object.fromEntries(fields.map((f) => [f, $("f-" + f).value])))); } catch (_) {}
+    clearTimeout(pvTimer);
+    pvTimer = setTimeout(() => { $("pv").src = build(true); }, 500);
+  }
+  fields.forEach((f) => $("f-" + f).addEventListener("input", update));
+  $("copy").onclick = async () => {
+    try { await navigator.clipboard.writeText($("out").value); }
+    catch (_) { $("out").select(); document.execCommand("copy"); }
+    toast("Lien copié ✓");
+  };
+  $("open").onclick = () => window.open($("out").value, "_blank");
+  update();
+
+  /* ---------- Contrôle manuel ---------- */
+  const SRV = location.port === "21300" ? location.origin : "http://localhost:21300";
+  let srvOk = false;
+
+  async function send(cmd) {
+    if (!srvOk) { toast("Serveur local pas démarré (demarrer-serveur.bat)"); return; }
+    try {
+      await fetch(SRV + "/cmd", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(cmd) });
+      toast("Envoyé ✓");
+      setTimeout(poll, 900);
+    } catch (_) { toast("Erreur : serveur injoignable"); }
+  }
+
+  async function poll() {
+    try {
+      const j = await (await fetch(SRV + "/state?since=999999999", { cache: "no-store" })).json();
+      srvOk = true;
+      $("d-srv").className = "dot ok"; $("t-srv").textContent = "Serveur local : en marche";
+      const w = j.widget;
+      if (w && j.widgetAge != null && j.widgetAge < 60) {
+        $("d-wid").className = "dot ok"; $("t-wid").textContent = "Widget : connecté";
+        $("count").firstChild.nodeValue = `${w.count} / ${w.goal}`;
+        $("count-title").textContent = w.title || " ";
+      } else {
+        $("d-wid").className = "dot warn";
+        $("t-wid").textContent = w ? "Widget : pas de nouvelles depuis un bout" : "Widget : pas encore vu (vérifie source=manual dans le lien)";
+      }
+    } catch (_) {
+      srvOk = false;
+      $("d-srv").className = "dot"; $("t-srv").textContent = "Serveur local : arrêté";
+      $("d-wid").className = "dot"; $("t-wid").textContent = "Widget : —";
+    }
+  }
+  poll();
+  setInterval(poll, 2000);
+
+  document.querySelectorAll("[data-add]").forEach((b) => b.onclick = () => send({ type: "add", n: +b.dataset.add }));
+  $("b-set").onclick = () => { const v = parseInt($("set-count").value, 10); if (v >= 0) send({ type: "set", value: v }); };
+  $("b-goal").onclick = () => { const v = parseInt($("set-goal").value, 10); if (v > 0) send({ type: "goal", value: v }); };
+  $("b-party").onclick = () => send({ type: "celebrate" });
+  $("b-reset").onclick = () => { if (confirm("Remettre le compteur aux chiffres de départ du lien?")) send({ type: "reset" }); };
+  document.addEventListener("keydown", (e) => {
+    if (e.target.matches("input, select, textarea")) return;
+    if (e.key === "+" || e.key === "=") send({ type: "add", n: 1 });
+    if (e.key === "-") send({ type: "add", n: -1 });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objectif d'abonnés — widget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="widget.css">
+</head>
+<body>
+<div id="stage" aria-live="polite">
+  <!-- Cadre gothique (contour, coins, losange) -->
+  <svg id="frame" viewBox="0 0 1080 400" width="1080" height="400" aria-hidden="true">
+    <defs>
+      <linearGradient id="gBorder" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#3b1a5e"/>
+        <stop offset=".25" stop-color="#8505db"/>
+        <stop offset=".5" stop-color="#e0559f"/>
+        <stop offset=".75" stop-color="#8505db"/>
+        <stop offset="1" stop-color="#3b1a5e"/>
+      </linearGradient>
+      <linearGradient id="gOrnL" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#b56cf0"/>
+        <stop offset="1" stop-color="#8505db"/>
+      </linearGradient>
+      <linearGradient id="gBat" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7a35bd"/>
+        <stop offset="1" stop-color="#2a0f45"/>
+      </linearGradient>
+      <filter id="glow"x="-10%" y="-30%" width="120%" height="160%">
+        <feGaussianBlur stdDeviation="5" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="glowSoft" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="3" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <!-- Arabesque d'un coin (coin haut-gauche, origine = coin du cadre) -->
+      <g id="corner" fill="none" stroke="#a24fe6" stroke-width="2.6" stroke-linecap="round">
+        <path d="M18,-9 C44,-9 58,2 58,17 C58,29 48,34 41,29 C35,25 38,16 44,18"/>
+        <path d="M-9,18 C-9,44 2,58 17,58 C29,58 34,48 29,41 C25,35 16,38 18,44"/>
+        <path d="M12,12 C22,12 30,20 30,30" stroke="#e0559f" stroke-opacity=".7"/>
+        <path d="M-3,-3 L-14,-14"/>
+        <path d="M-17,-25 L-9,-17 L-17,-9 L-25,-17 Z" fill="#e0559f" stroke="none"/>
+        <circle cx="64" cy="-9" r="2.8" fill="#e0559f" stroke="none"/>
+        <circle cx="-9" cy="64" r="2.8" fill="#e0559f" stroke="none"/>
+      </g>
+    </defs>
+
+    <!-- bloc intérieur prune -->
+    <rect x="44" y="84" width="992" height="252" rx="20" fill="#14081F" fill-opacity=".7"/>
+    <!-- contour avec lueur -->
+    <rect x="44" y="84" width="992" height="252" rx="20" fill="none"
+          stroke="url(#gBorder)" stroke-width="3.5" filter="url(#glow)"/>
+    <!-- filet intérieur discret -->
+    <rect x="56" y="96" width="968" height="228" rx="13" fill="none"
+          stroke="#8505db" stroke-opacity=".22" stroke-width="1"/>
+
+    <!-- coins ornés -->
+    <g class="orn" filter="url(#glowSoft)">
+      <use href="#corner" transform="translate(44,84)"/>
+      <use href="#corner" transform="translate(1036,84) scale(-1,1)"/>
+      <use href="#corner" transform="translate(44,336) scale(1,-1)"/>
+      <use href="#corner" transform="translate(1036,336) scale(-1,-1)"/>
+    </g>
+
+    <!-- losange rose + volutes au centre du haut -->
+    <g filter="url(#glowSoft)">
+      <path d="M498,84 C512,84 516,74 526,74 M582,84 C568,84 564,74 554,74"
+            fill="none" stroke="#e0559f" stroke-width="2" stroke-linecap="round"/>
+      <path d="M540,66 L554,84 L540,102 L526,84 Z" fill="#14081F" stroke="#e0559f" stroke-width="3"/>
+      <path d="M540,74 L547,84 L540,94 L533,84 Z" fill="#e0559f"/>
+      <!-- losange du bas, plus petit -->
+      <path d="M540,328 L548,336 L540,344 L532,336 Z" fill="#14081F" stroke="#8505db" stroke-width="2.5"/>
+    </g>
+  </svg>
+
+  <!-- Contenu texte + barre -->
+  <div id="content">
+    <div id="title">Objectif d'abonnés</div>
+    <div id="bar">
+      <div id="fill"><div id="shine"></div></div>
+    </div>
+    <div id="stats">
+      <div id="count"><span id="cur">0</span><span class="sep"> / </span><span id="goal">0</span></div>
+      <div id="pct">0&#8239;%</div>
+    </div>
+  </div>
+
+  <div id="bats"></div>
+  <div id="swarm"></div>
+  <div id="pops"></div>
+  <div id="badge" hidden></div>
+</div>
+
+<script src="widget.js"></script>
+</body>
+</html>
