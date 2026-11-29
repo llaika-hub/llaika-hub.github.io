@@ -10,7 +10,7 @@
   const type = TYPES[(P.get("type") || "pause").toLowerCase()] || "pause";
   const DEFAULTS = {
     debut: { title: "Le live commence bientôt", subtitle: "Installe-toi, l'armée se rassemble…", done: "Ça commence!", minutes: 5 },
-    pause: { title: "Je reviens", subtitle: "Reste dans le coin, j'arrive dans un instant", done: "J'arrive!", minutes: 5 },
+    pause: { title: "Je reviens", subtitle: "Reste dans le coin, j'arrive dans un instant", done: "J'arrive!", minutes: 0 },
     fin:   { title: "Fin du live", subtitle: "Merci d'avoir été là ce soir!", done: "", minutes: 0 },
   }[type];
   const num = (k, d) => { const v = parseFloat(P.get(k)); return Number.isFinite(v) ? v : d; };
@@ -78,6 +78,7 @@
           `<filter id="${id}F" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">` +
             `<feTurbulence type="fractalNoise" baseFrequency="${opt.freq}" numOctaves="5" seed="${Math.floor(Math.random() * 999)}"/>` +
             `<feColorMatrix type="matrix" values="0 0 0 0 ${opt.rgb[0]}  0 0 0 0 ${opt.rgb[1]}  0 0 0 0 ${opt.rgb[2]}  ${opt.a} 0 0 0 ${opt.b}"/>` +
+            `<feGaussianBlur stdDeviation="${opt.blur}"/>` +   // bords doux, effet fumée
           `</filter>` +
           `<linearGradient id="${id}G" x1="0" y1="0" x2="0" y2="1">${stops}</linearGradient>` +
           `<mask id="${id}M" maskUnits="userSpaceOnUse" x="0" y="0" width="${LW}" height="${LH}">` +
@@ -354,11 +355,11 @@
     fit();
     if (!CFG.transparent) {
       cloudLayer($("cloudsBack"), {
-        freq: PORT ? "0.0026 0.0042" : "0.0021 0.0040", rgb: [.3, .1, .36], a: 2.3, b: -.85,
+        freq: PORT ? "0.0026 0.0042" : "0.0021 0.0040", rgb: [.27, .09, .33], a: 1.7, b: -.6, blur: 6,
         mask: [[0, .95], [.28, .9], [.5, .2], [.72, .3], [1, .85]],
       });
       cloudLayer($("cloudsFront"), {
-        freq: PORT ? "0.0032 0.0055" : "0.0026 0.0050", rgb: [.8, .5, .88], a: 2.8, b: -1.42,
+        freq: PORT ? "0.0032 0.0055" : "0.0026 0.0050", rgb: [.6, .36, .7], a: 1.9, b: -1.0, blur: 10,
         mask: [[0, .85], [.18, .95], [.36, .12], [.62, 0], [.85, .15], [1, .4]],
       });
     }

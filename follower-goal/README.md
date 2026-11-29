@@ -255,7 +255,9 @@ Garde tes alertes **au-dessus** de l'écran dans la liste, comme ça les follows
 
 ## Réglages par l'URL
 
-Exemple : `ecran.html?type=pause&minutes=10&info=Suis-moi+@lliaikaill|Merci+pour+les+roses!`
+Exemple : `ecran-portrait.html?type=pause&info=Suis-moi+@lliaikaill|Merci+pour+les+roses!`
+
+L'écran « Je reviens » n'a **pas** de compte à rebours par défaut (tu ne sais jamais combien de temps tu pars). Si un jour tu en veux un, ajoute `&minutes=10`.
 
 Sans `info=`, aucun message ne s'affiche en bas.
 
@@ -264,7 +266,7 @@ Sans `info=`, aucun message ne s'affiche en bas.
 | `type` | `debut`, `pause` ou `fin` | pause |
 | `title` | Le grand titre | selon le type |
 | `subtitle` | La phrase en dessous | selon le type |
-| `minutes` | Compte à rebours en minutes (`0` = pas de compte à rebours) | 5 (début, pause), 0 (fin) |
+| `minutes` | Compte à rebours en minutes (`0` = pas de compte à rebours) | 5 (début), 0 (pause, fin) |
 | `heure` | Compte à rebours jusqu'à une heure précise, ex. `heure=21:30` | — |
 | `done` | Le texte quand le compte à rebours arrive à zéro | « Ça commence! » / « J'arrive! » |
 | `info` | Messages qui défilent en bas, séparés par `\|` | — |
@@ -277,4 +279,4 @@ Sans `info=`, aucun message ne s'affiche en bas.
 
 **L'objectif d'abonnés** est lu directement dans ton widget d'objectif (même site, même navigateur). Sur l'écran de fin, il affiche aussi « +13 nouvelles chauves-souris ce soir ». Si LIVE Studio ne partage pas la mémoire entre ses sources Link, l'objectif ne s'affiche juste pas, et le reste de l'écran fonctionne pareil.
 
-**Pour essayer dans ton navigateur :** ouvre `ecran.html?type=pause&minutes=0.2`. Le compte à rebours dure 12 secondes, puis tu vois « J'arrive! ».
+**Pour essayer le compte à rebours dans ton navigateur :** ouvre `ecran-paysage.html?type=debut&minutes=0.2`. Il dure 12 secondes, puis tu vois « Ça commence! ».

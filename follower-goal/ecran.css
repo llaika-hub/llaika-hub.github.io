@@ -23,7 +23,7 @@ body.transparent { background: transparent; }
 .cloudwrap { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
 .cloudwrap svg { display: block; }
 #cloudsBack  { animation: driftA 90s ease-in-out infinite alternate; }
-#cloudsFront { animation: driftB 60s ease-in-out infinite alternate; opacity: .9; }
+#cloudsFront { animation: driftB 60s ease-in-out infinite alternate; opacity: .75; }
 @keyframes driftA { from { transform: translateX(0); } to { transform: translateX(var(--dx)); } }
 @keyframes driftB { from { transform: translateX(var(--dx)); } to { transform: translateX(0); } }
 body.transparent #sky, body.transparent .cloudwrap, body.transparent #moonGlow { display: none; }
